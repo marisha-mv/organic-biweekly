@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic Bi-Weekly · New Format Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-soft: #14141c;
+    --bg-card: #1a1a24;
+    --line: #2a2a38;
+    --line-bright: #3a3a4a;
+    --text: #f5f5f7;
+    --text-soft: #a8a8b8;
+    --text-dim: #6a6a7a;
+    --lime: #d4ff3a;
+    --lime-dim: #9ab82a;
+    --red: #ff5a5a;
+    --green: #3aff8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .slide {
+    width: 100vw;
+    min-height: 100vh;
+    padding: 60px 80px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .slide-num {
+    position: absolute;
+    top: 32px;
+    right: 80px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+  }
+
+  .slide-tag {
+    position: absolute;
+    top: 32px;
+    left: 80px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--lime);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* TITLE SLIDE */
+  .title-slide {
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .title-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 70% 30%, rgba(212, 255, 58, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 90% 70%, rgba(212, 255, 58, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .title-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--lime);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .title-eyebrow::before {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: var(--lime);
+  }
+
+  .title-main {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin-bottom: 32px;
+  }
+
+  .title-main em {
+    font-style: italic;
+    color: var(--lime);
+    font-weight: 300;
+  }
+
+  .title-sub {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--text-soft);
+    max-width: 900px;
+    line-height: 1.3;
+    margin-bottom: 64px;
+  }
+
+  .title-meta {
+    display: flex;
+    gap: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .title-meta-item { display: flex; flex-direction: column; gap: 6px; }
+
+  .title-meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .title-meta-value {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  /* SLIDE HEADER */
+  .slide-header {
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .slide-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--lime);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--lime);
+  }
+
+  /* NORTH STAR */
+  .north-star {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .ns-main {
+    background: linear-gradient(135deg, rgba(212, 255, 58, 0.08), rgba(212, 255, 58, 0.02));
+    border: 1px solid rgba(212, 255, 58, 0.2);
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ns-main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--lime);
+  }
+
+  .ns-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--lime);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .ns-number {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(100px, 14vw, 180px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+
+  .ns-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    margin: 16px 0 24px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px;
+    color: var(--text-soft);
+  }
+
+  .ns-arrow .target {
+    color: var(--lime);
+    font-weight: 600;
+    font-size: 28px;
+  }
+
+  .ns-progress {
+    height: 10px;
+    background: var(--bg-card);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .ns-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--lime), var(--lime-dim));
+    width: 45%;
+    border-radius: 5px;
+  }
+
+  .ns-progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .ns-side { display: flex; flex-direction: column; gap: 16px; }
+
+  .ns-side-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ns-side-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .ns-side-value {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .ns-side-delta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .ns-side-delta.up { color: var(--green); }
+  .ns-side-delta.down { color: var(--red); }
+
+  /* TABLES */
+  .channel-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    font-size: 14px;
+  }
+
+  .channel-table thead {
+    background: var(--bg-soft);
+  }
+
+  .channel-table th {
+    padding: 16px 18px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--line-bright);
+  }
+
+  .channel-table th.num { text-align: right; }
+
+  .channel-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  .channel-table td.num {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+
+  .channel-table td.channel-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .channel-table td.owner {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  .channel-table tr.total-row td {
+    font-weight: 700;
+    border-top: 2px solid var(--lime);
+    color: var(--lime);
+    background: rgba(212, 255, 58, 0.04);
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .status-pill.on { background: rgba(58, 255, 138, 0.15); color: var(--green); }
+  .status-pill.off { background: rgba(255, 90, 90, 0.15); color: var(--red); }
+  .status-pill.none { background: rgba(168, 168, 184, 0.1); color: var(--text-dim); }
+
+  /* CHANNEL UPDATE TEMPLATE */
+  .update-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 32px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .uc-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .uc-owner {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+  }
+
+  .uc-status {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 12px;
+    padding: 8px 14px;
+    display: inline-block;
+    border-radius: 4px;
+  }
+
+  .uc-status.on { background: rgba(58, 255, 138, 0.15); color: var(--green); }
+  .uc-status.off { background: rgba(255, 90, 90, 0.15); color: var(--red); }
+
+  .uc-focuses-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .uc-focuses {
+    list-style: none;
+  }
+
+  .uc-focuses li {
+    padding: 8px 0;
+    padding-left: 28px;
+    font-size: 14px;
+    color: var(--text-soft);
+    position: relative;
+    line-height: 1.4;
+    counter-increment: focus;
+  }
+
+  .uc-focuses {
+    counter-reset: focus;
+  }
+
+  .uc-focuses li::before {
+    content: counter(focus);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--lime);
+    background: var(--bg-soft);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+
+  .uc-risk {
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .uc-risk-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .uc-risk-text {
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+
+  /* RULES */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .rule-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 28px 20px;
+  }
+
+  .rule-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--lime);
+    line-height: 1;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .rule-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .rule-body {
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+
+  /* ACTIONS */
+  .actions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    margin-top: 16px;
+  }
+
+  .actions-table thead {
+    background: var(--bg-soft);
+  }
+
+  .actions-table th {
+    padding: 16px 18px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--line-bright);
+  }
+
+  .actions-table td {
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .actions-table td.action-desc {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .actions-table td.action-owner {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+
+  .actions-table td.action-due {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--lime);
+    white-space: nowrap;
+  }
+
+  .actions-table td.action-status {
+    text-align: center;
+  }
+
+  /* INSIGHT */
+  .insight {
+    background: var(--bg-card);
+    border-left: 3px solid var(--lime);
+    padding: 28px 32px;
+    margin-top: 32px;
+  }
+
+  .insight-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--lime);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .insight-text {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  .insight-text strong {
+    color: var(--lime);
+    font-weight: 600;
+  }
+
+  /* NAV */
+  .nav-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-bright);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-dot:hover, .nav-dot.active {
+    background: var(--lime);
+    transform: scale(1.3);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .update-card { grid-template-columns: 1fr; }
+    .rules-grid { grid-template-columns: repeat(2, 1fr); }
+    .north-star { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .slide { padding: 80px 24px 48px; }
+    .slide-tag, .slide-num { left: 24px; right: 24px; }
+    .nav-dots { display: none; }
+    .channel-table { font-size: 12px; }
+    .channel-table th, .channel-table td { padding: 10px 8px; }
+  }
+
+  @media print {
+    .nav-dots { display: none; }
+    .slide { page-break-after: always; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-dots">
+  <div class="nav-dot" data-target="0"></div>
+  <div class="nav-dot" data-target="1"></div>
+  <div class="nav-dot" data-target="2"></div>
+  <div class="nav-dot" data-target="3"></div>
+  <div class="nav-dot" data-target="4"></div>
+  <div class="nav-dot" data-target="5"></div>
+  <div class="nav-dot" data-target="6"></div>
+</nav>
+
+<!-- SLIDE 1: TITLE -->
+<section class="slide title-slide" id="s0">
+  <span class="slide-num">01 / 07</span>
+  <div class="title-eyebrow">Organic Taskforce · New Meeting Format · Proposal</div>
+  <h1 class="title-main">Are we <em>on track</em><br>to 20%?</h1>
+  <p class="title-sub">One number that matters. One table per channel. Every owner says on track or off track. Top 3 focuses. Action items we track week to week.</p>
+  <div class="title-meta">
+    <div class="title-meta-item">
+      <span class="title-meta-label">Proposed By</span>
+      <span class="title-meta-value">Marisha</span>
+    </div>
+    <div class="title-meta-item">
+      <span class="title-meta-label">Format</span>
+      <span class="title-meta-value">60 min · bi-weekly</span>
+    </div>
+    <div class="title-meta-item">
+      <span class="title-meta-label">OKR</span>
+      <span class="title-meta-value">9% → 20% organic</span>
+    </div>
+    <div class="title-meta-item">
+      <span class="title-meta-label">Slides</span>
+      <span class="title-meta-value">7 total · tight</span>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: THE RULES -->
+<section class="slide" id="s1">
+  <span class="slide-tag">Slide 02 · House Rules</span>
+  <span class="slide-num">02 / 07</span>
+  <div class="slide-header">
+    <div class="slide-eyebrow">Every meeting · without exception</div>
+    <h2>Three rules. <em>Every time.</em></h2>
+  </div>
+  <div class="rules-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="rule-card">
+      <div class="rule-num">01</div>
+      <div class="rule-title">Same template</div>
+      <div class="rule-body">Every channel reports on the same slide format. No freestyle. Apples to apples. If the template doesn't fit your channel, fix the channel — not the template.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">02</div>
+      <div class="rule-title">Leads before revenue</div>
+      <div class="rule-body">Leads are the leading indicator. If leads drop, revenue follows in 60 days. The leads slide comes first. Always.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">03</div>
+      <div class="rule-title">Replicate within 14 days</div>
+      <div class="rule-body">Any tactic that works in one channel gets tested in the others within 14 days, or the owner writes up why not. No more silos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: THE NORTH STAR NUMBER -->
+<section class="slide" id="s2">
+  <span class="slide-tag">Slide 03 · The Scoreboard</span>
+  <span class="slide-num">03 / 07</span>
+  <div class="slide-header">
+    <div class="slide-eyebrow">Opens every meeting · the only number that tells us if we're winning</div>
+    <h2>Organic % of <em>total revenue</em>.</h2>
+  </div>
+  <div class="north-star">
+    <div class="ns-main">
+      <div class="ns-label">Where we are today · trailing 90 days</div>
+      <div class="ns-number">9%</div>
+      <div class="ns-arrow">
+        currently <strong style="color:var(--text);">9%</strong> → target <span class="target">20%</span> by year-end
+      </div>
+      <div class="ns-progress">
+        <div class="ns-progress-bar"></div>
+      </div>
+      <div class="ns-progress-text">45% OF THE WAY · 11 POINTS TO GO · ~8 MONTHS LEFT</div>
+    </div>
+    <div class="ns-side">
+      <div class="ns-side-card">
+        <div class="ns-side-label">Current month</div>
+        <div class="ns-side-value">9.4%</div>
+        <div class="ns-side-delta up">+0.4pp vs prev</div>
+      </div>
+      <div class="ns-side-card">
+        <div class="ns-side-label">Run-rate to 20%</div>
+        <div class="ns-side-value">Off</div>
+        <div class="ns-side-delta down">need +1.4pp / mo</div>
+      </div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-label">The honest read</div>
+    <div class="insight-text">At current pace we land at ~12-13% by year-end, not 20%. The gap closes by <strong>acquiring leads faster</strong> — that's why we lead with leads. Nicole opens this slide every meeting.</div>
+  </div>
+  <p style="margin-top: 20px; font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">⚠ PLACEHOLDER NUMBERS · NICOLE TO REPLACE WITH ACTUAL BEFORE EACH MEETING</p>
+</section>
+
+<!-- SLIDE 4: LEADS TABLE -->
+<section class="slide" id="s3">
+  <span class="slide-tag">Slide 04 · Leads · Leading Indicator</span>
+  <span class="slide-num">04 / 07</span>
+  <div class="slide-header">
+    <div class="slide-eyebrow">Leads first · predicts revenue 60 days out</div>
+    <h2>Leads by <em>channel</em>.</h2>
+  </div>
+  <table class="channel-table">
+    <thead>
+      <tr>
+        <th>Channel</th>
+        <th>Owner</th>
+        <th class="num">Current Month</th>
+        <th class="num">QTD</th>
+        <th class="num">Quarter Target</th>
+        <th class="num">YTD</th>
+        <th class="num">Yearly Target</th>
+        <th class="num">vs Prev</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="channel-name">Organic Social</td>
+        <td class="owner">Will</td>
+        <td class="num">10,993</td>
+        <td class="num">21,981</td>
+        <td class="num">34,000</td>
+        <td class="num">21,981</td>
+        <td class="num">136,000</td>
+        <td class="num"><span class="status-pill off">−1%</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">WhatsApp</td>
+        <td class="owner">Ramya</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num"><span class="status-pill none">no data</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">Email</td>
+        <td class="owner">Ramya</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num"><span class="status-pill none">no data</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">Lifecycle</td>
+        <td class="owner">Saddaf</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num"><span class="status-pill none">no data</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">Referrals</td>
+        <td class="owner">Saddaf</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num"><span class="status-pill none">no data</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">App / In-App</td>
+        <td class="owner">Nicole</td>
+        <td class="num">2,300</td>
+        <td class="num">2,300</td>
+        <td class="num">13,500</td>
+        <td class="num">—</td>
+        <td class="num">54,000</td>
+        <td class="num"><span class="status-pill off">51% of tgt</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">SEO MV.com</td>
+        <td class="owner">Emmy</td>
+        <td class="num">783</td>
+        <td class="num">3,689</td>
+        <td class="num">10,950</td>
+        <td class="num">3,689</td>
+        <td class="num">43,800</td>
+        <td class="num"><span class="status-pill off">−1%</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">SEO Blog</td>
+        <td class="owner">Carol</td>
+        <td class="num">1,998</td>
+        <td class="num">4,817</td>
+        <td class="num">5,475</td>
+        <td class="num">4,817</td>
+        <td class="num">21,900</td>
+        <td class="num"><span class="status-pill on">+178%</span></td>
+      </tr>
+      <tr class="total-row">
+        <td class="channel-name">TOTAL LEADS</td>
+        <td class="owner">Nicole</td>
+        <td class="num">16,074+</td>
+        <td class="num">32,787+</td>
+        <td class="num">—</td>
+        <td class="num">32,787+</td>
+        <td class="num">—</td>
+        <td class="num"><span class="status-pill none">incomplete</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SLIDE 5: REVENUE TABLE -->
+<section class="slide" id="s4">
+  <span class="slide-tag">Slide 05 · Revenue · Lagging Indicator</span>
+  <span class="slide-num">05 / 07</span>
+  <div class="slide-header">
+    <div class="slide-eyebrow">Revenue second · same channels · same owners</div>
+    <h2>Revenue by <em>channel</em>.</h2>
+  </div>
+  <table class="channel-table">
+    <thead>
+      <tr>
+        <th>Channel</th>
+        <th>Owner</th>
+        <th class="num">Current Month</th>
+        <th class="num">QTD</th>
+        <th class="num">Quarter Target</th>
+        <th class="num">YTD</th>
+        <th class="num">Yearly Target</th>
+        <th class="num">vs Prev</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="channel-name">Organic Social</td>
+        <td class="owner">Will</td>
+        <td class="num">$14k</td>
+        <td class="num">$124k</td>
+        <td class="num">$200k</td>
+        <td class="num">$124k</td>
+        <td class="num">$800k</td>
+        <td class="num"><span class="status-pill on">+21%</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">WhatsApp</td>
+        <td class="owner">Ramya</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num"><span class="status-pill none">no data</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">Email</td>
+        <td class="owner">Ramya</td>
+        <td class="num">$87k</td>
+        <td class="num">$87k</td>
+        <td class="num">$7.5M</td>
+        <td class="num">$87k</td>
+        <td class="num">$30M</td>
+        <td class="num"><span class="status-pill off">−75.5%</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">Lifecycle</td>
+        <td class="owner">Saddaf</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num"><span class="status-pill none">no data</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">Referrals</td>
+        <td class="owner">Saddaf</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num"><span class="status-pill none">no data</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">App / In-App</td>
+        <td class="owner">Nicole</td>
+        <td class="num">$143k</td>
+        <td class="num">$143k</td>
+        <td class="num">$1.05M</td>
+        <td class="num">—</td>
+        <td class="num">$4.2M</td>
+        <td class="num"><span class="status-pill off">36% of tgt</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">SEO MV.com</td>
+        <td class="owner">Emmy</td>
+        <td class="num">—</td>
+        <td class="num">$81k</td>
+        <td class="num">$110k</td>
+        <td class="num">$81k</td>
+        <td class="num">$441k</td>
+        <td class="num"><span class="status-pill off">−51%</span></td>
+      </tr>
+      <tr>
+        <td class="channel-name">SEO Blog</td>
+        <td class="owner">Carol</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num">—</td>
+        <td class="num">TBD</td>
+        <td class="num"><span class="status-pill none">no data</span></td>
+      </tr>
+      <tr class="total-row">
+        <td class="channel-name">TOTAL REVENUE</td>
+        <td class="owner">Nicole</td>
+        <td class="num">$244k+</td>
+        <td class="num">$435k+</td>
+        <td class="num">—</td>
+        <td class="num">$292k+</td>
+        <td class="num">—</td>
+        <td class="num"><span class="status-pill none">incomplete</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SLIDE 6: CHANNEL UPDATE TEMPLATE -->
+<section class="slide" id="s5">
+  <span class="slide-tag">Slide 06 · Channel Updates</span>
+  <span class="slide-num">06 / 07</span>
+  <div class="slide-header">
+    <div class="slide-eyebrow">Every channel · 3 minutes each · this template · nothing more</div>
+    <h2>Four things. <em>That's it.</em></h2>
+  </div>
+
+  <!-- Template card (empty) -->
+  <div class="update-card">
+    <div>
+      <div class="uc-name">[Channel Name]</div>
+      <div class="uc-owner">OWNER · [NAME]</div>
+      <div class="uc-status on">✓ On Track</div>
+    </div>
+    <div>
+      <div class="uc-focuses-label">Snapshot · QTD</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-soft); line-height: 2;">
+        Leads: <strong style="color: var(--text);">XX,XXX</strong> / target XX,XXX<br>
+        Revenue: <strong style="color: var(--text);">$XXXk</strong> / target $XXXk
+      </div>
+    </div>
+    <div>
+      <div class="uc-focuses-label">3 Growth Strategies · next 14 days</div>
+      <ul class="uc-focuses">
+        <li>Specific tactic · target number · by when</li>
+        <li>Specific tactic · target number · by when</li>
+        <li>Specific tactic · target number · by when</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Example filled -->
+  <div class="update-card" style="border-color: rgba(255, 90, 90, 0.3);">
+    <div>
+      <div class="uc-name">Email</div>
+      <div class="uc-owner">OWNER · RAMYA</div>
+      <div class="uc-status off">✗ Off Track</div>
+    </div>
+    <div>
+      <div class="uc-focuses-label">Snapshot · QTD</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-soft); line-height: 2;">
+        Leads: <strong style="color: var(--text);">not reported</strong><br>
+        Revenue: <strong style="color: var(--text);">$87k</strong> / target $7.5M
+      </div>
+    </div>
+    <div>
+      <div class="uc-focuses-label">3 Growth Strategies · next 14 days</div>
+      <ul class="uc-focuses">
+        <li>Launch 3 lead-magnet segment sends · +8,000 subscribers</li>
+        <li>WhatsApp opt-in CTA in every email footer · +3,000 opt-ins</li>
+        <li>Win-back campaign to lapsed buyers · +$200k revenue</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="margin-top: 20px; font-size: 13px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; text-align: center;">
+    TEMPLATE REPEATS FOR: SOCIAL · WHATSAPP · EMAIL · REFERRALS · APP · SEO MV · SEO BLOG
+  </p>
+</section>
+
+<!-- SLIDE 7: FOLLOW-UPS FROM LAST MEETING -->
+<section class="slide" id="s6">
+  <span class="slide-tag">Slide 07 · Follow-Ups</span>
+  <span class="slide-num">07 / 07</span>
+  <div class="slide-header">
+    <div class="slide-eyebrow">Follow-up from last meeting · what we committed to</div>
+    <h2>Last meeting's <em>action items</em>.</h2>
+  </div>
+  <table class="actions-table">
+    <thead>
+      <tr>
+        <th style="width: 55%;">Action</th>
+        <th style="width: 15%;">Owner</th>
+        <th style="width: 15%;">Due</th>
+        <th style="width: 15%; text-align: center;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="action-desc">WhatsApp architecture walkthrough — end-to-end flow from email → opt-in → nurture → conversion</td>
+        <td class="action-owner">Will</td>
+        <td class="action-due">This meeting</td>
+        <td class="action-status"><span class="status-pill none">Update</span></td>
+      </tr>
+      <tr>
+        <td class="action-desc">New bi-weekly meeting format — same template · leads-first · on/off track · growth strategies only</td>
+        <td class="action-owner">Marisha</td>
+        <td class="action-due">This meeting</td>
+        <td class="action-status"><span class="status-pill on">Done</span></td>
+      </tr>
+      <tr>
+        <td class="action-desc">WhatsApp opt-in link added to every email footer — free user · member · post-event · masterclass</td>
+        <td class="action-owner">Ramya</td>
+        <td class="action-due">This meeting</td>
+        <td class="action-status"><span class="status-pill none">Update</span></td>
+      </tr>
+      <tr>
+        <td class="action-desc">Lifecycle + Referral ownership — baseline numbers for push/in-app/automations + referral tiered incentive proposal</td>
+        <td class="action-owner">Saddaf</td>
+        <td class="action-due">This meeting</td>
+        <td class="action-status"><span class="status-pill none">Update</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="insight">
+    <div class="insight-label">Rule for follow-ups</div>
+    <div class="insight-text">Every meeting ends with the next set of action items — owner, deadline, KPI impact. Every meeting opens with reviewing the last set: <strong>done, in progress, or missed.</strong> If missed, we decide in the room — extend, reassign, or kill. No action item lingers past two meetings without a decision.</div>
+  </div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.nav-dot');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        const idx = parseInt(id.replace('s', ''));
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(s => observer.observe(s));
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      document.getElementById('s' + idx).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const current = Array.from(dots).findIndex(d => d.classList.contains('active'));
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      const next = Math.min(current + 1, slides.length - 1);
+      document.getElementById('s' + next).scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      const prev = Math.max(current - 1, 0);
+      document.getElementById('s' + prev).scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>
